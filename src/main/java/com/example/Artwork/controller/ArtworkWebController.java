@@ -28,7 +28,6 @@ public class ArtworkWebController {
         this.artistService = artistService;
     }
 
-    // список
     @GetMapping
     public String showArtworkList(Model model) {
         Map<Integer, String> artistNames = artistService.getAllArtists().stream()
@@ -38,7 +37,6 @@ public class ArtworkWebController {
         return "artworks";
     }
 
-    // открыть форму добавления
     @GetMapping("/new")
     public String showAddForm(Model model) {
         model.addAttribute("artwork", new Artwork());
@@ -46,14 +44,13 @@ public class ArtworkWebController {
         return "add-artwork";
     }
 
-    // сохранить новую
+
     @PostMapping("/save")
     public String saveArtwork(@ModelAttribute("artwork") Artwork artwork) {
         artworkService.addArtwork(artwork);
         return "redirect:/ui/artworks";
     }
 
-    // открыть форму редактирования
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable("id") int id, Model model) {
         model.addAttribute("artwork", artworkService.getArtworkById(id));
@@ -61,7 +58,7 @@ public class ArtworkWebController {
         return "edit-artwork";
     }
 
-    // обновить
+
     @PostMapping("/update/{id}")
     public String updateArtwork(@PathVariable("id") int id,
                                 @ModelAttribute("artwork") Artwork artwork) {
@@ -69,7 +66,6 @@ public class ArtworkWebController {
         return "redirect:/ui/artworks";
     }
 
-    // удалить
     @GetMapping("/delete/{id}")
     public String deleteArtwork(@PathVariable("id") int id) {
         artworkService.deleteArtwork(id);
